@@ -34,6 +34,7 @@ def addbook(request):
 
         # 2. Send the data to the API
         # Replace 'your_username' and 'your_password' with real credentials
+        #ayo162, 1234
         try:
             response = requests.post(url, data=payload, auth=('username', 'psw'))
             
