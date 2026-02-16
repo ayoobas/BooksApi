@@ -35,7 +35,7 @@ def addbook(request):
         # 2. Send the data to the API
         # Replace 'your_username' and 'your_password' with real credentials
         try:
-            response = requests.post(url, data=payload, auth=('ayo162', '1234'))
+            response = requests.post(url, data=payload, auth=('username', 'psw'))
             
             # 3. Check if the API successfully created the book
             if response.status_code == 201:
@@ -56,7 +56,7 @@ def deletebook(request, id):
         
         # 2. Send the DELETE request
         # Remember to include auth if your API is protected
-    response = requests.delete(url, auth=('ayo162', '1234'))
+    response = requests.delete(url, auth=('username', 'psw'))
         
         # 3. Check the result
     if response.status_code == 204: # 204 is the standard 'No Content' success code
