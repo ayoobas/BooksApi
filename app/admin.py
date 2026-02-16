@@ -6,4 +6,4 @@ from import_export.admin import ImportExportModelAdmin
 # Register your models here.
 @admin.register(Book)
 class BookModelAdmin(ImportExportModelAdmin):
-    list_display = ('id', 'name', 'price', 'author', 'description', 'owner', 'highlighted')
+    list_display = ('id', 'name', 'price', 'author', 'description', 'owner')
