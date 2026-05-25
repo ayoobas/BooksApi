@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit Records{% endblock title %}
+
+{% block main-content %}
+<div class = "container">
+<div class = "row my-3">
+<div class="col-sm-5 col-md-5 offset-sm-4">
+<h3>Edit Book</h3>
+<hr>
+<form action="{% url 'editbook' book.id %}" method ="POST" novalidate class="shadow p-5">
+{% csrf_token %}
+ {% if form.non_field_errors %}
+         {% for error in form.non_field_errors %}
+        <p class= "alert alert-danger my-3">{{error}}</p>
+        {% endfor %}
+     {% endif %}
+
+        {% if messages %}
+        {% for msg in messages %}
+        <div class = "alert alert-{{msg.tags}}" role = "alert">
+        {{msg}}
+        </div>
+        {% endfor %}
+        {% endif %}
+  <div class="mb-3">
+   <label for="">Name:</label>
+    <input type="text" class="form-control" name = "bname" value="{{ book.name }}" required >
+   
+  </div>
+  <div class="mb-3">
+  <label for="">Author:</label>
+    <input type="text" class="form-control"  required name = "author"  value="{{ book.author }}">
+    
+  </div>
+   <div class="mb-3">
+      <label for="">Price:</label>
+    <input type="number" class="form-control"  required name = "price" value="{{ book.price }}">
+    
+  </div>
+
+ <div class="mb-3">
+      <label for="">Description</label>
+    <textarea class="form-control" name="description" 
+        rows="3" placeholder="Enter a detailed book description..." 
+        required>{{ book.description }}</textarea>
+
+  </div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+ <a href="{% url 'viewbooks' %}" class="btn btn-danger btn-sm">Cancel</a>
+<input type = "submit" class = "btn btn-success mt-4" value = "Update Details">
+</div>
+    
+</form>
+</div>
+</div>
+
+</div>
+
+{% endblock main-content%}

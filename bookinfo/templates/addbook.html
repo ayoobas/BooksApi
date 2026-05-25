@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Category{% endblock title %}
+{% block title %}Add Book{% endblock title %}
 
 {% block main-content %}
 <div class = "container">
 <div class = "row my-3">
 <div class="col-sm-5 col-md-5 offset-sm-4">
-<h3>Staff Registration</h3>
+<h3>Add Book</h3>
 <hr>
 <form action="{% url 'addbook' %}" method ="POST" novalidate class="shadow p-5">
 {% csrf_token %}
